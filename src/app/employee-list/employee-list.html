@@ -1,0 +1,31 @@
+<h2>Employee List</h2>
+
+<select [(ngModel)]="selectedDepartment" name="selectedDepartment">
+  <option value="">All Departments</option>
+  <option *ngFor="let department of getDepartments()" [value]="department">
+    {{ department | titlecase }}
+  </option>
+</select>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Department</th>
+    <th>Salary</th>
+    <th>Email</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let employee of getEmployees() | departmentFilter: selectedDepartment">
+    <td>{{ employee.employeeId | uppercase }}</td>
+    <td>{{ employee.name | titlecase }}</td>
+    <td>{{ employee.department | titlecase }}</td>
+    <td>{{ employee.salary | currency:'INR' }}</td>
+    <td>{{ employee.email }}</td>
+    <td>
+      <button type="button" (click)="editEmployee(employee)">Edit</button>
+      <button type="button" (click)="deleteEmployee(employee.employeeId)">Delete</button>
+    </td>
+  </tr>
+</table>

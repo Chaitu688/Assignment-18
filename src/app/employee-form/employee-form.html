@@ -1,0 +1,14 @@
+<h2>{{ getEditMode() ? 'Edit Employee' : 'Add Employee' }}</h2>
+
+<form #employeeForm="ngForm" (ngSubmit)="onSubmit()" class="employee-form">
+  <input type="text" name="employeeId" [(ngModel)]="employeeObj.employeeId" placeholder="Employee ID" required [readOnly]="getEditMode()" />
+  <input type="text" name="name" [(ngModel)]="employeeObj.name" placeholder="Name" required />
+  <input type="text" name="department" [(ngModel)]="employeeObj.department" placeholder="Department" required />
+  <input type="number" name="salary" [(ngModel)]="employeeObj.salary" placeholder="Salary" required />
+  <input type="email" name="email" [(ngModel)]="employeeObj.email" placeholder="Email" required />
+
+  <button type="submit" [disabled]="employeeForm.invalid">{{ getEditMode() ? 'Update' : 'Add' }}</button>
+  @if (getEditMode()) {
+    <button type="button" (click)="onCancel()">Cancel</button>
+  }
+</form>

@@ -1,0 +1,10 @@
+.employee-form {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input,
+button {
+  padding: 8px;
+}
